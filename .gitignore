@@ -1,0 +1,7 @@
+*.log
+.env
+/vendor/
+/logs/
+/uploads/
+.DS_Store
+.idea/
