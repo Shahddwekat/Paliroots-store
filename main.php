@@ -649,8 +649,8 @@ include __DIR__ . '/includes/header.php';
 <!-- HERO SLIDESHOW -->
 <section class="hero" id="hero">
     <div class="slideshow">
-        <div class="slide active"><img src="webprojectphotos/W.jpeg" alt="PALIROOTS Collection"></div>
-        <div class="slide"><img src="webprojectphotos/hero22.jpeg" alt="PALIROOTS Style"></div>
+        <div class="slide active"><img src="webprojectphotos/hero-main.png" alt="PALIROOTS Collection"></div>
+        <div class="slide"><img src="webprojectphotos/heros2.jpg" alt="PALIROOTS Style"></div>
         <div class="slide"><img src="webprojectphotos/kufieh.webp" alt="Kufiya Collection"></div>
     </div>
 

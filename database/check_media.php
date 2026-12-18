@@ -10,11 +10,7 @@ $files = [];
 
 // 1) everything in the product catalog
 foreach (catalog_products() as $p) {
-    $list = array_merge($p['images'], [$p['card_image'] ?? '', $p['card_hover'] ?? '']);
-    foreach ($p['variants'] as $v) {
-        $list = array_merge($list, $v['images'], [$v['card_image'] ?? '', $v['card_hover'] ?? '']);
-    }
-    foreach ($list as $f) if ($f) $files[$f] = true;
+    foreach ($p['media'] as $f) $files[$f] = true;
 }
 foreach (catalog_collections() as $c) $files[$c['cover']] = true;
 
@@ -37,6 +33,11 @@ echo count($files) . " media files used, " . (count($files) - count($missing)) .
 if ($missing) {
     echo "\nMissing:\n";
     foreach ($missing as $f) echo "  $f\n";
+    $hidden = array_filter(catalog_products(), fn($p) => !$p['has_photo']);
+    if ($hidden) {
+        echo "\nHidden from the shop until their main photo is added:\n";
+        foreach ($hidden as $p) echo "  {$p['name']}\n";
+    }
     exit(1);
 }
 echo "All good!\n";

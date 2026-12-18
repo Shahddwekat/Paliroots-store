@@ -76,15 +76,15 @@ function catalog_products(): array
             'tagline' => "Same kufiya your jiddo wore back in the day. Still made by the world's oldest kufiya factory in Palestine.",
             'list_variants' => true,
             'variants' => [
-                ['label' => 'Black',   'images' => [$W . 'nabluskufiya.webp', $W . 'kufieh.webp'],
-                 'card_name' => 'Nablus Classic Kufiya', 'card_image' => $W . 'كوفيه.webp', 'card_hover' => $W . 'kufieh.webp'],
-                ['label' => 'Red',     'images' => [$W . 'Nabluskufieh.webp', $W . 'Nabluskufieh2.webp'],
+                ['label' => 'Black',   'images' => [$W . 'kufiya-classic.jpg', $W . 'kufieh.webp', $W . 'kufiya-classic-2.webp'],
+                 'card_name' => 'Nablus Classic Kufiya', 'card_hover' => $W . 'kufiya-classic-2.webp'],
+                ['label' => 'Red',     'images' => [$W . 'kufiya-red.webp', $W . 'kufiya-red-2.webp', $W . 'redcufieh.webp'],
                  'card_name' => 'Nablus Passion Red Kufiya'],
-                ['label' => 'Alam',    'images' => [$W . 'Alam.webp', $W . 'Alam2.webp'],
-                 'card_name' => 'Nablus Alam Kufiya', 'card_image' => $W . 'كوفيةاخضر.webp', 'card_hover' => $W . 'كوفيةاخضر2.webp'],
-                ['label' => 'Emerald', 'images' => [$W . 'emerald.webp', $W . 'emerald2.jpg'],
+                ['label' => 'Alam',    'images' => [$W . 'kufiya-alam.webp', $W . 'kufiya-alam-2.webp', $W . 'kufiya-alam-3.webp'],
+                 'card_name' => 'Nablus Alam Kufiya'],
+                ['label' => 'Emerald', 'images' => [$W . 'kufiya-emerald.jpg', $W . 'kufiya-emerald-2.jpg', $W . 'kufiya-emerald-3.jpg'],
                  'card_name' => 'Nablus Kufiya Emerald'],
-                ['label' => 'Navy',    'images' => [$W . 'navy3.webp', $W . 'navy2.jpg'],
+                ['label' => 'Navy',    'images' => [$W . 'kufiya-navy.webp', $W . 'kufiya-navy-2.jpg'],
                  'card_name' => 'Nablus Kufiya Navy'],
             ],
         ],
@@ -125,9 +125,9 @@ function catalog_products(): array
             'card_image' => $P . 'fishermen-vintage-soccer-jersey-navy-.webp',
             'card_hover' => $P . 'fishermen-vintage-soccer-2.webp',
             'variants' => [
-                ['label' => 'Navy',  'images' => [$W . 'SoccerNevy.webp', $W . 'SoccerNevy2.webp']],
-                ['label' => 'Black', 'images' => [$W . 'bestsell3.webp', $W . 'bestsell4.webp']],
-                ['label' => 'Bone',  'images' => [$W . 'SoccerBone.webp', $W . 'SoccerBone2.webp']],
+                ['label' => 'Navy',  'images' => [$P . 'fishermen-vintage-soccer-jersey-navy-.webp', $P . 'fishermen-vintage-soccer-2.webp']],
+                ['label' => 'Black', 'images' => [$W . 'bestsell3.webp', $W . 'ourstory2.webp', $W . 'hero1.jpg']],
+                ['label' => 'Bone',  'images' => [$W . 'cotanct4.jpg', $W . 'contact (1).jpg', $W . 'photo.jpg']],
             ],
         ],
         'lost-fisherman-tee' => [
@@ -151,7 +151,7 @@ function catalog_products(): array
             'name' => 'Sea Tatreez Shirt Bone', 'price' => 395, 'collection' => 'sea',
             'tagline' => 'A sea-breeze classic with tatreez soul. Built for everyday wear.',
             'sizes' => ['S', 'M', 'L', 'XL'],
-            'images' => [$W . 'SeaTatrez.webp', $W . 'Seatatrez2.webp'],
+            'images' => [$W . 'bestsell1.webp'],
         ],
         'fishhook-cap' => [
             'name' => 'Fishhook Cap Bone', 'price' => 161, 'collection' => 'sea',
@@ -286,17 +286,28 @@ function catalog_products(): array
         'hudu-bracelet' => [
             'name' => "Hudu' Bracelet", 'price' => 82, 'collection' => 'accessories',
             'tagline' => 'Tranquility and peace on your wrist. A simple yet meaningful bracelet celebrating Palestinian serenity.',
-            'images' => [$W . 'ourstory3.webp', $W . 'ourstory5.webp'],
+            'images' => [$W . 'ourstory3.webp', $W . 'accessiores1.webp'],
         ],
         'asba-silk-bandana' => [
             'name' => 'Asba Silk Bandana Classic', 'price' => 193, 'collection' => 'accessories',
             'tagline' => 'Passed down, worn forward.',
-            'images' => [$W . 'Asba.webp', $W . 'ourstory4.webp'],
+            'images' => [$W . 'ourstory4.webp'],
         ],
     ];
 
     // Fill in defaults so templates never have to guess.
+    $exists = fn($f) => is_file(APP_ROOT . '/' . $f);
     foreach ($products as $id => &$p) {
+        // every photo this product refers to (database/check_media.php lists the missing ones)
+        $p['media'] = array_values(array_filter(array_merge(
+            $p['images'] ?? [], [$p['card_image'] ?? '', $p['card_hover'] ?? ''],
+            ...array_map(fn($v) => array_merge($v['images'], [$v['card_image'] ?? '', $v['card_hover'] ?? '']), $p['variants'] ?? [])
+        )));
+        // a colour whose main photo isn't in the project yet is left out
+        if (!empty($p['variants'])) {
+            $p['variants'] = array_values(array_filter($p['variants'], fn($v) => !empty($v['images']) && $exists($v['images'][0])));
+            if (!$p['variants']) unset($p['variants']);
+        }
         $p['id']       = $id;
         $p['url']      = 'product.php?p=' . rawurlencode($id);   // one product page for everything
         $p['sizes']    = $p['sizes'] ?? [];
@@ -306,6 +317,9 @@ function catalog_products(): array
         if (empty($p['images'])) {
             $p['images'] = $p['variants'][0]['images'] ?? [];
         }
+        // only list products whose main photo is in the project (run database/check_media.php)
+        $p['has_photo'] = !empty($p['images']) && $exists($p['images'][0]);
+        if (!$p['has_photo']) $p['images'] = ['webprojectphotos/placeholder.webp'];
         foreach ($p['variants'] as &$v) {
             $v['price'] = $v['price'] ?? $p['price'];
         }
@@ -342,6 +356,7 @@ function product_cards(array $products): array
 {
     $cards = [];
     foreach ($products as $p) {
+        if (isset($p['has_photo']) && !$p['has_photo']) continue;   // waiting for its photos
         if (!empty($p['list_variants'])) {
             foreach ($p['variants'] as $v) {
                 $img = $v['card_image'] ?? $v['images'][0];
