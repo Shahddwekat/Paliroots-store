@@ -77,7 +77,7 @@ function price_cart(array $rawLines): array
             continue;
         }
 
-        $url = $p['url'] ?? page_url($p['page']);
+        $url = $p['url'];
         if ($variant !== '') $url .= (strpos($url, '?') === false ? '?' : '&') . 'variant=' . rawurlencode($variant);
 
         $lines[$key] = [

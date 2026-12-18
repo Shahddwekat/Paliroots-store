@@ -29,7 +29,7 @@ If this code was ever pushed to GitHub, the password is public (it stays in the 
 - **Wrong prices on the home page and Our Story** (e.g. Tatreez shirt shown as ₪123, really ₪395).
 - **Free-shipping amount differed per page** (788 / 976 / 985). Now one value everywhere.
 - **Admin product list showed the second-to-last product twice** and hid the last one (PHP `foreach` by reference without `unset`).
-- **Broken links:** `hometeam.php`, `corecollection.php`, `theseaknowsourname.php` (wrong letter case, 404 on Linux hosting) and `Kids Pali Flag Hoodie.php` (page didn't exist – created).
+- **Broken links:** `hometeam.php`, `corecollection.php`, `theseaknowsourname.php` (wrong letter case, 404 on Linux hosting) and `Kids Pali Flag Hoodie.php` (page didn't exist – the product now has a normal product page).
 - 8 accessory pages, the Land of Olives hoodie and the Lost Fisherman tee had **no working bag** (cart files not included); 4 other pages included the bag twice.
 - Collections page was missing Kufiya and Accessories and showed made-up product counts.
 - Sea collection showed the Core collection's description.
@@ -54,5 +54,6 @@ If this code was ever pushed to GitHub, the password is public (it stays in the 
 - Help page for shipping, returns, contact, terms and privacy (footer links used to go nowhere).
 
 ## How the code is organised now
-Product data lives in **one file**: `includes/catalog.php`. The old product and collection files are now
-3-line files that use shared templates, so the URLs still work but a change happens in one place.
+Product data lives in **one file**: `includes/catalog.php`. The 34 separate product pages were removed;
+every product now opens in **one page**, `product.php?p=<id>` (e.g. `product.php?p=nablus-kufiya&variant=Red`).
+Admin products use the same page with `product.php?id=<number>`. Collection files are 3-line files using a shared template.

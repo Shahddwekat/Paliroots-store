@@ -2,9 +2,8 @@
 /**
  * One product page template for every product.
  *
- * Usage in a product file:
- *     <?php $productId = 'core-windbreaker'; require __DIR__ . '/includes/product_page.php';
- * or set $product directly (admin products from the database do this).
+ * Used only by product.php:  product.php?p=core-windbreaker  (catalog)
+ *                             product.php?id=12               (admin product)
  */
 require_once __DIR__ . '/catalog.php';
 
@@ -24,20 +23,19 @@ if (!$product) {
 $collections = catalog_collections();
 $collection  = $collections[$product['collection']] ?? null;
 
-/* Which colour is selected? ?variant=Red, or old links like ?id=3 */
+/* Which colour is selected? ?variant=Red */
 $selected = null;
 if ($product['variants']) {
     $want = $_GET['variant'] ?? null;
     foreach ($product['variants'] as $v) {
         if ($want !== null && strcasecmp($v['label'], $want) === 0) { $selected = $v; break; }
-        if ($want === null && isset($_GET['id'], $v['legacy_id']) && (string)$_GET['id'] === $v['legacy_id']) { $selected = $v; break; }
     }
     $selected = $selected ?? $product['variants'][0];
 }
 
 $images   = $selected ? $selected['images'] : $product['images'];
 $price    = $selected ? $selected['price'] : $product['price'];
-$url      = $product['url'] ?? page_url($product['page']);
+$url      = $product['url'];
 $soldOut  = !empty($product['sold_out']);
 
 $jsData = [

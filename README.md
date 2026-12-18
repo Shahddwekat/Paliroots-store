@@ -58,6 +58,7 @@ Paliroots/
 ├── database/schema.sql      # database tables
 ├── database/make_admin.php  # create the first admin account
 ├── main.php / home.php      # home pages
+├── product.php              # the ONE product page (product.php?p=nablus-kufiya)
 ├── products.php             # Shop All (filter + sort)
 ├── search.php               # product search
 ├── checkout.php             # checkout page
@@ -66,7 +67,7 @@ Paliroots/
 ├── auth.php / verify.php    # log in, sign up, email verification
 ├── account.php              # orders + account settings
 ├── admin_dashboard.php      # admin panel (admins only)
-└── [Product & collection pages]  # 3-line files that use the templates
+└── [Collection pages]       # 3-line files that use collection_page.php
 ```
 
 ---
@@ -100,7 +101,8 @@ Paliroots/
 6. Put the project in `htdocs` and open `http://localhost/Paliroots/main.php`.
    Log in with your admin account to reach the dashboard.
 
-**Adding or changing a built-in product:** edit `includes/catalog.php`.
+**Adding or changing a built-in product:** edit `includes/catalog.php` – no new page file is needed,
+it appears at `product.php?p=<its-id>` and in its collection automatically.
 Products added from the admin dashboard are stored in the database and appear in
 Shop All and search automatically.
 
