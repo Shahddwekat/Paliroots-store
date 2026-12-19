@@ -8,7 +8,7 @@ function promo_codes(): array
 {
     return [
         'WELCOME10' => ['type' => 'percent', 'value' => 10, 'label' => '10% off your order'],
-        'SAVE15'    => ['type' => 'percent', 'value' => 15, 'label' => '15% off orders over ₪ 400', 'min' => 400],
+        'SAVE15'    => ['type' => 'percent', 'value' => 15, 'label' => '15% off orders over 400 NIS', 'min' => 400],
         'FREESHIP'  => ['type' => 'shipping', 'value' => 0, 'label' => 'Free shipping'],
     ];
 }

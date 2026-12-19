@@ -414,8 +414,8 @@ include __DIR__ . '/includes/header.php';
     <video class="hero-video" id="heroVideo"
            autoplay muted loop playsinline
            preload="auto"
-           poster="pic/meal.webp">
-        <source src="pic/video.mp4" type="video/mp4">
+           poster="images/meal.webp">
+        <source src="images/video.mp4" type="video/mp4">
     </video>
     <div class="hero-overlay"></div>
 
@@ -450,14 +450,14 @@ include __DIR__ . '/includes/header.php';
         </p>
 
         <div class="section-image">
-            <img src="pic/meal.webp" alt="Children receiving meals">
+            <img src="images/meal.webp" alt="Children receiving meals">
         </div>
     </section>
 
     <section id="projects" class="content-section" style="display: none;">
         <div class="project-card">
             <div class="project-image">
-                <img src="pic/gaza.webp" alt="Feeding Gaza">
+                <img src="images/gaza.webp" alt="Feeding Gaza">
             </div>
 
             <div class="project-content">

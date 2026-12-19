@@ -541,7 +541,7 @@ include __DIR__ . '/includes/header.php';
         </div>
 
         <div class="intro-photo">
-            <img src="webprojectphotos/ourstory.jpg" alt="PaliRoots Story">
+            <img src="images/ourstory.jpg" alt="PaliRoots Story">
         </div>
     </div>
 
@@ -576,7 +576,7 @@ include __DIR__ . '/includes/header.php';
                 surrounded by pieces that carry our home in every thread.</p>
         </div>
         <div class="story-photo">
-            <img src="webprojectphotos/cotanct4.jpg" alt="Behind the scenes 4">
+            <img src="images/cotanct4.jpg" alt="Behind the scenes 4">
         </div>
     </div>
 
@@ -588,7 +588,7 @@ include __DIR__ . '/includes/header.php';
                 for wherever it was heading in the world.</p>
         </div>
         <div class="story-photo">
-            <img src="webprojectphotos/contact (1).jpg" alt="Behind the scenes 1">
+            <img src="images/contact (1).jpg" alt="Behind the scenes 1">
         </div>
     </div>
 
@@ -600,7 +600,7 @@ include __DIR__ . '/includes/header.php';
                 faces who believed in the brand.</p>
         </div>
         <div class="story-photo">
-            <img src="webprojectphotos/contact (2).jpg" alt="Behind the scenes 2">
+            <img src="images/contact (2).jpg" alt="Behind the scenes 2">
         </div>
     </div>
 
@@ -612,7 +612,7 @@ include __DIR__ . '/includes/header.php';
                 personal to them.</p>
         </div>
         <div class="story-photo">
-            <img src="webprojectphotos/contact (3).jpg" alt="Behind the scenes 3">
+            <img src="images/contact (3).jpg" alt="Behind the scenes 3">
         </div>
     </div>
 

@@ -58,7 +58,9 @@ $user = current_user();
             .co-wrap{grid-template-columns:1fr;padding:18px 14px 40px;gap:18px}
             .co-summary{position:static;order:-1}
             .co-top__inner{padding:14px 16px}
-            .co-row{grid-template-columns:1fr}
+            .co-row{grid-template-columns:1fr 1fr;gap:10px}
+            .co-row--stack{grid-template-columns:1fr}
+            .co-card{padding:20px 16px}
         }
     </style>
 </head>
@@ -97,7 +99,7 @@ $user = current_user();
                 <div class="pr-field"><label class="pr-label" for="city">City</label><input class="pr-input" id="city" name="city" autocomplete="address-level2" required></div>
                 <div class="pr-field"><label class="pr-label" for="postalCode">Postal code</label><input class="pr-input" id="postalCode" name="postalCode" autocomplete="postal-code" required></div>
             </div>
-            <div class="co-row">
+            <div class="co-row co-row--stack">
                 <div class="pr-field">
                     <label class="pr-label" for="country">Country</label>
                     <select id="country" name="country" autocomplete="country" required>

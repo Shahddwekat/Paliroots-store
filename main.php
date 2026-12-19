@@ -649,9 +649,9 @@ include __DIR__ . '/includes/header.php';
 <!-- HERO SLIDESHOW -->
 <section class="hero" id="hero">
     <div class="slideshow">
-        <div class="slide active"><img src="webprojectphotos/hero-main.png" alt="PALIROOTS Collection"></div>
-        <div class="slide"><img src="webprojectphotos/heros2.jpg" alt="PALIROOTS Style"></div>
-        <div class="slide"><img src="webprojectphotos/kufieh.webp" alt="Kufiya Collection"></div>
+        <div class="slide active"><img src="images/hero-main.png" alt="PALIROOTS Collection"></div>
+        <div class="slide"><img src="images/heros2.jpg" alt="PALIROOTS Style"></div>
+        <div class="slide"><img src="images/kufieh.webp" alt="Kufiya Collection"></div>
     </div>
 
     <div class="hero-content hero-bottom">
@@ -681,22 +681,22 @@ include __DIR__ . '/includes/header.php';
         <div class="category-grid">
 
             <a class="category-tile" href="products.php?collection=new">
-                <img src="webprojectphotos/hero1.jpg" alt="New Arrivals">
+                <img src="images/hero1.jpg" alt="New Arrivals">
                 <div class="category-label">New Arrivals<span>Fresh drops, limited runs.</span></div>
             </a>
 
             <a class="category-tile" href="collections.php">
-                <img src="webprojectphotos/backstory.webp" alt="Collections">
+                <img src="images/backstory.webp" alt="Collections">
                 <div class="category-label">Collections<span>Six collections, one story.</span></div>
             </a>
 
             <a class="category-tile" href="KufiyaCollection.php">
-                <img src="webprojectphotos/kufieh.webp" alt="Kufiya">
+                <img src="images/kufieh.webp" alt="Kufiya">
                 <div class="category-label">Kufiya<span>Wear your roots loud &amp; proud.</span></div>
             </a>
 
             <a class="category-tile" href="accessories.php">
-                <img src="webprojectphotos/accessories.webp" alt="Accessories">
+                <img src="images/accessories.webp" alt="Accessories">
                 <div class="category-label">Accessories<span>Small details, big stories.</span></div>
             </a>
 

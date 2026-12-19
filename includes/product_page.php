@@ -103,15 +103,17 @@ include __DIR__ . '/header.php';
 
         <?php if ($product['variants']): ?>
             <fieldset class="pr-option">
-                <legend>Colour <span data-variant-label><?= e($selected['label']) ?></span></legend>
-                <div class="pr-choices">
+                <legend>Color <span data-variant-label><?= e($selected['label']) ?></span></legend>
+                <div class="pr-variant-tiles">
                     <?php foreach ($product['variants'] as $v): ?>
-                        <label class="pr-choice">
+                        <label class="pr-variant-tile" title="<?= e($v['label']) ?><?= $v['price'] != $product['price'] ? ' – ' . money($v['price']) : '' ?>">
                             <input type="radio" name="variant" value="<?= e($v['label']) ?>" data-variant <?= $v['label'] === $selected['label'] ? 'checked' : '' ?>>
-                            <span><img src="<?= e(asset_url($v['images'][0])) ?>" alt="" loading="lazy"><?= e($v['label']) ?><?= $v['price'] != $product['price'] ? ' · ' . money($v['price']) : '' ?></span>
+                            <img src="<?= e(asset_url($v['images'][0])) ?>" alt="" loading="lazy">
+                            <span class="pr-visually-hidden"><?= e($v['label']) ?></span>
                         </label>
                     <?php endforeach; ?>
                 </div>
+                <p class="pr-variant-note">Choose a color to preview photos.</p>
             </fieldset>
         <?php endif; ?>
 

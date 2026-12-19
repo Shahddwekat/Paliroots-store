@@ -8,7 +8,7 @@
 (function () {
     "use strict";
 
-    const CFG = window.PR_CONFIG || { freeShipping: 788, currency: "₪" };
+    const CFG = window.PR_CONFIG || { freeShipping: 788, currency: "NIS" };
     const CART_KEY = "pr_cart_v2";
     const WISH_KEY = "pr_wishlist_v2";
     const MAX_QTY = 10;
@@ -23,7 +23,7 @@
     function money(n) {
         n = Number(n) || 0;
         const s = Number.isInteger(n) ? n.toLocaleString("en-US") : n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        return `${CFG.currency} ${s}`;
+        return `${s} ${CFG.currency}`;   // e.g. 128 NIS
     }
     function read(key) {
         try { const v = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(v) ? v : []; }
@@ -32,6 +32,37 @@
     function write(key, value) {
         try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage full / private mode */ }
     }
+    /*
+     * Saved items keep a copy of the name, price, photo and link. When the site
+     * changes (new links, renamed photos, new prices) those copies go stale, so
+     * every saved item is refreshed from the current catalog when it is read.
+     * Items whose product no longer exists are dropped.
+     */
+    function refresh(item) {
+        const p = (CFG.catalog || {})[item.id];
+        if (!p) return String(item.id).startsWith("db-") ? item : null;   // admin products: keep as-is
+        let variant = item.variant || "";
+        const labels = Object.keys(p.variants);
+        if (labels.length && !p.variants[variant]) variant = labels[0];
+        if (!labels.length) variant = "";
+        const v = variant ? p.variants[variant] : null;
+        return {
+            ...item,
+            variant,
+            // bag lines show the colour separately; wishlist items put it in the name
+            name: ("qty" in item || !variant) ? p.name : `${p.name} – ${variant}`,
+            price: v ? v.price : p.price,
+            image: v ? v.image : p.image,
+            url: p.url + (variant ? "&variant=" + encodeURIComponent(variant) : ""),
+        };
+    }
+    function readFresh(key) {
+        const raw = read(key);
+        const fresh = raw.map(refresh).filter(Boolean);
+        if (JSON.stringify(raw) !== JSON.stringify(fresh)) write(key, fresh);
+        return fresh;
+    }
+
     function lineKey(item) {
         return [item.id, item.variant || "", item.size || ""].join("|");
     }
@@ -42,7 +73,7 @@
     /* ---------- cart ---------- */
     const Cart = {
         items() {
-            return read(CART_KEY).filter(i => i && i.id && i.name).map(i => ({
+            return readFresh(CART_KEY).filter(i => i && i.id && i.name).map(i => ({
                 ...i,
                 price: Number(i.price) || 0,
                 qty: Math.min(MAX_QTY, Math.max(1, parseInt(i.qty, 10) || 1)),
@@ -71,7 +102,9 @@
 
     /* ---------- wishlist ---------- */
     const Wishlist = {
-        items() { return read(WISH_KEY).filter(i => i && i.id); },
+        items() {
+            return readFresh(WISH_KEY).filter(i => i && i.id).map(i => ({ ...i, key: i.id + "|" + (i.variant || "") }));
+        },
         has(key) { return this.items().some(i => i.key === key); },
         toggle(item) {
             let items = this.items();

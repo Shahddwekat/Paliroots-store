@@ -25,37 +25,37 @@ function catalog_collections(): array
             'title'       => 'Kufiya Collection',
             'page'        => 'KufiyaCollection.php',
             'description' => 'Wear your roots loud & proud. Each kufiya tells a story of resilience and heritage.',
-            'cover'       => 'webprojectphotos/kufieh.webp',
+            'cover'       => 'images/kufieh.webp',
         ],
         'sea' => [
             'title'       => 'The Sea Knows Our Names',
             'page'        => 'TheSeaKnowsOurName.php',
             'description' => 'Inspired by the fishermen of Gaza – nets, hooks and salt-washed knits that carry the coast with them.',
-            'cover'       => 'pic/theseaknowsourname.jpg',
+            'cover'       => 'images/theseaknowsourname.jpg',
         ],
         'home-team' => [
             'title'       => 'Home Team Collection',
             'page'        => 'HomeTeam.php',
             'description' => 'Represent your roots with pride. Classic varsity-inspired pieces that celebrate home, heritage, and belonging.',
-            'cover'       => 'pic/hometeam.jpg',
+            'cover'       => 'images/hometeam.jpg',
         ],
         'core' => [
             'title'       => 'Core Collection',
             'page'        => 'CoreCollection.php',
             'description' => 'Built around everyday staples – jackets, crewnecks, beanies and bottles that carry the culture quietly.',
-            'cover'       => 'pic/corecollection.jpg',
+            'cover'       => 'images/corecollection.jpg',
         ],
         'pali-flag' => [
             'title'       => 'Pali Flag Collection',
             'page'        => 'paliflag.php',
             'description' => 'Wear your heritage with pride. Timeless pieces that celebrate Palestinian identity and resilience.',
-            'cover'       => 'pic/paliflagcollection.jpg',
+            'cover'       => 'images/paliflagcollection.jpg',
         ],
         'accessories' => [
             'title'       => 'Accessories',
             'page'        => 'accessories.php',
             'description' => 'Small details, big stories. Complete your look with pieces that carry meaning.',
-            'cover'       => 'webprojectphotos/accessories.webp',
+            'cover'       => 'images/accessories.webp',
         ],
     ];
 }
@@ -65,8 +65,8 @@ function catalog_products(): array
     static $products = null;
     if ($products !== null) return $products;
 
-    $W = 'webprojectphotos/';
-    $P = 'pic/';
+    $W = 'images/';
+    $P = 'images/';
     $adult = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
 
     $products = [
@@ -319,7 +319,7 @@ function catalog_products(): array
         }
         // only list products whose main photo is in the project (run database/check_media.php)
         $p['has_photo'] = !empty($p['images']) && $exists($p['images'][0]);
-        if (!$p['has_photo']) $p['images'] = ['webprojectphotos/placeholder.webp'];
+        if (!$p['has_photo']) $p['images'] = ['images/placeholder.webp'];
         foreach ($p['variants'] as &$v) {
             $v['price'] = $v['price'] ?? $p['price'];
         }
@@ -328,6 +328,21 @@ function catalog_products(): array
     unset($p);
 
     return $products;
+}
+
+/** Small version of the catalog for the browser (keeps saved bag/wishlist items up to date). */
+function catalog_for_js(): array
+{
+    $out = [];
+    foreach (catalog_products() as $id => $p) {
+        $variants = [];
+        foreach ($p['variants'] as $v) {
+            $variants[$v['label']] = ['price' => $v['price'], 'image' => asset_url($v['images'][0])];
+        }
+        $out[$id] = ['name' => $p['name'], 'price' => $p['price'], 'url' => $p['url'],
+                     'image' => asset_url($p['images'][0] ?? ''), 'variants' => $variants];
+    }
+    return $out;
 }
 
 function find_product(string $id): ?array
@@ -357,6 +372,12 @@ function product_cards(array $products): array
     $cards = [];
     foreach ($products as $p) {
         if (isset($p['has_photo']) && !$p['has_photo']) continue;   // waiting for its photos
+        $swatches = count($p['variants']) > 1 ? array_map(fn($v) => [
+            'label' => $v['label'],
+            'image' => $v['images'][0],
+            'url'   => $p['url'] . '&variant=' . rawurlencode($v['label']),
+        ], $p['variants']) : [];
+
         if (!empty($p['list_variants'])) {
             foreach ($p['variants'] as $v) {
                 $img = $v['card_image'] ?? $v['images'][0];
@@ -371,6 +392,7 @@ function product_cards(array $products): array
                     'url'      => $p['url'] . '&variant=' . rawurlencode($v['label']),
                     'badge'    => $p['badge'],
                     'options'  => '',
+                    'swatches' => $swatches,
                     'quickAdd' => empty($p['sizes']),
                 ];
             }
@@ -391,6 +413,7 @@ function product_cards(array $products): array
             'url'      => $p['url'],
             'badge'    => $p['badge'],
             'options'  => implode(' · ', $options),
+            'swatches' => $swatches,
             'quickAdd' => empty($p['sizes']) && empty($p['variants']) && empty($p['sold_out']),
             'soldOut'  => !empty($p['sold_out']),
         ];
@@ -408,7 +431,7 @@ function db_product_to_catalog(array $row): array
         if (is_array($arr)) $images = array_values(array_filter(array_map('trim', $arr)));
     }
     if (!$images && !empty($row['image'])) $images = [trim((string)$row['image'])];
-    if (!$images) $images = ['webprojectphotos/placeholder.webp'];
+    if (!$images) $images = ['images/placeholder.webp'];
 
     $sizes = [];
     if (!empty($row['sizes'])) {

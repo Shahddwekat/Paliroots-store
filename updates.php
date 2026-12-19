@@ -381,6 +381,9 @@ ob_start(); ?>
                 padding:16px;
             }
 
+            .video-controls{top:16px;bottom:auto}
+            .action-btn{padding:10px 14px}
+            .scroll-hint{display:none}
             .post-header{margin-bottom:12px}
             .caption-box{margin-bottom:12px}
             .actions{margin-bottom:0}

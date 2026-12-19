@@ -41,7 +41,7 @@ define('APP_ENV', env('APP_ENV', 'local'));
 define('APP_URL', rtrim(env('APP_URL', 'http://localhost/Paliroots'), '/'));
 define('FREE_SHIPPING_THRESHOLD', 788);   // NIS – one value for the whole site
 define('SHIPPING_FEE', 50);               // NIS
-define('CURRENCY', '₪');
+define('CURRENCY', 'NIS');
 
 if (APP_ENV !== 'local') {
     ini_set('display_errors', '0');
@@ -98,10 +98,10 @@ function money($amount): string
 {
     $amount = (float)$amount;
     $decimals = (floor($amount) == $amount) ? 0 : 2;
-    return CURRENCY . ' ' . number_format($amount, $decimals);
+    return number_format($amount, $decimals) . ' ' . CURRENCY;   // e.g. 128 NIS
 }
 
-/** Turn "pic/My Photo.webp" into a safe URL, keeping the folder slashes. */
+/** Turn a path like images/My Photo.webp into a safe URL, keeping the folder slashes. */
 function asset_url(string $path): string
 {
     $path = str_replace('\\', '/', trim($path));

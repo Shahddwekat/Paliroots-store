@@ -71,7 +71,12 @@ if ($errors) {
     json_out(['success' => false, 'message' => 'Please fix the highlighted fields.', 'errors' => $errors]);
 }
 
-$pdo = db();
+try {
+    $pdo = db();
+} catch (Throwable $e) {
+    error_log('Checkout: database unavailable: ' . $e->getMessage());
+    json_out(['success' => false, 'message' => "We can't save orders right now. Nothing was charged – please try again in a minute."], 503);
+}
 $orderNumber = new_order_number();
 $user = current_user();
 

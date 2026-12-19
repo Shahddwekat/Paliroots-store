@@ -45,7 +45,7 @@ function auth_page_start(string $title): void
     <title><?= e($title) ?> – PALIROOTS</title>
     <link rel="stylesheet" href="assets/site.css">
     <style>
-        body{min-height:100vh;color:#fff;background:#0b0b0b url('webprojectphotos/download.png') center/cover no-repeat fixed}
+        body{min-height:100vh;color:#fff;background:#0b0b0b url('images/download.png') center/cover no-repeat fixed}
         .auth-overlay{position:fixed;inset:0;background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.85));pointer-events:none}
         .auth-wrap{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:0 16px 40px}
         .auth-top{width:100%;max-width:1100px;display:flex;justify-content:space-between;align-items:center;padding:20px 8px;

@@ -20,7 +20,7 @@ foreach ($it as $file) {
     $path = $file->getPathname();
     if (preg_match('#[\\\\/](vendor|\.git|uploads)[\\\\/]#', $path)) continue;
     if (!preg_match('/\.(php|css|js)$/', $path)) continue;
-    preg_match_all('#(?:webprojectphotos|pic|updates_videos)/[^"\'\s()<>\\\\]+\.(?:webp|jpe?g|png|gif|mp4|webm|mov)#i', file_get_contents($path), $m);
+    preg_match_all('#(?:images|updates_videos)/[^"\'<>\\\\\n]+?\.(?:webp|jpe?g|png|gif|mp4|webm|mov)(?=["\')])#i', file_get_contents($path), $m);
     foreach ($m[0] as $f) $files[$f] = true;
 }
 

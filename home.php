@@ -124,7 +124,7 @@ ob_start(); ?>
         .hero {
             height: 100vh;
             min-height: 580px;
-            background-image: url("webprojectphotos/download.png");
+            background-image: url("images/download.png");
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -244,7 +244,9 @@ ob_start(); ?>
             100% { transform: translateX(-50%); }
         }
 
+        .story-card { flex: 0 0 auto; }            /* don't squeeze the photos into thin strips */
         .story-card img {
+            max-width: none;
             width: 280px;
             height: 500px;
             object-fit: cover;
@@ -372,18 +374,18 @@ include __DIR__ . '/includes/header.php';
         <div class="slider-container">
             <div class="slider">
                 <!-- First set -->
-                <div class="story-card"><img src="webprojectphotos/home1.webp" alt="Paliroots Style"></div>
-                <div class="story-card"><img src="webprojectphotos/home2.webp" alt="Paliroots Style"></div>
-                <div class="story-card"><img src="webprojectphotos/home3.webp" alt="Paliroots Style"></div>
-                <div class="story-card"><img src="webprojectphotos/home4.webp" alt="Paliroots Style"></div>
-                <div class="story-card"><img src="webprojectphotos/home5.webp" alt="Paliroots Style"></div>
+                <div class="story-card"><img src="images/home1.webp" alt="Paliroots Style"></div>
+                <div class="story-card"><img src="images/home2.webp" alt="Paliroots Style"></div>
+                <div class="story-card"><img src="images/home3.webp" alt="Paliroots Style"></div>
+                <div class="story-card"><img src="images/home4.webp" alt="Paliroots Style"></div>
+                <div class="story-card"><img src="images/home5.webp" alt="Paliroots Style"></div>
 
                 <!-- duplicates for smooth loop -->
-                <div class="story-card"><img src="webprojectphotos/home1.webp" alt="Paliroots Style"></div>
-                <div class="story-card"><img src="webprojectphotos/home2.webp" alt="Paliroots Style"></div>
-                <div class="story-card"><img src="webprojectphotos/home3.webp" alt="Paliroots Style"></div>
-                <div class="story-card"><img src="webprojectphotos/home4.webp" alt="Paliroots Style"></div>
-                <div class="story-card"><img src="webprojectphotos/home5.webp" alt="Paliroots Style"></div>
+                <div class="story-card"><img src="images/home1.webp" alt="Paliroots Style"></div>
+                <div class="story-card"><img src="images/home2.webp" alt="Paliroots Style"></div>
+                <div class="story-card"><img src="images/home3.webp" alt="Paliroots Style"></div>
+                <div class="story-card"><img src="images/home4.webp" alt="Paliroots Style"></div>
+                <div class="story-card"><img src="images/home5.webp" alt="Paliroots Style"></div>
             </div>
         </div>
     </div>

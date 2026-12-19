@@ -185,18 +185,24 @@ a{color:inherit}
 .pr-chip:hover{border-color:var(--pr-black)}
 .pr-chip.is-active{background:var(--pr-black);border-color:var(--pr-black);color:#fff}
 .pr-select{padding:9px 12px;border:1px solid var(--pr-line);border-radius:8px;font:13px var(--pr-font);background:#fff}
-.pr-grid{max-width:1200px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:repeat(4,1fr);gap:34px 22px}
+/* columns of fixed width, centred: 3 items sit in the middle instead of leaving a gap on the right */
+.pr-grid{max-width:1200px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,260px));justify-content:center;gap:34px 22px}
 .pr-card{position:relative;display:flex;flex-direction:column}
-.pr-card__media{position:relative;aspect-ratio:4/5;background:var(--pr-soft);border-radius:var(--pr-radius);overflow:hidden}
-.pr-card__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s ease,transform .5s ease}
+.pr-card__media{position:relative;aspect-ratio:4/5;background:#e8e8e8;border-radius:12px;overflow:hidden;
+    box-shadow:0 4px 12px rgba(0,0,0,.08);transition:box-shadow .3s}
+/* lift the whole card (lifting only the photo would hide its buttons under the card link) */
+.pr-card{transition:transform .3s}
+.pr-card:hover{transform:translateY(-4px)}
+.pr-card:hover .pr-card__media{box-shadow:0 12px 24px rgba(0,0,0,.16)}
+.pr-card__media > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s ease,transform .5s ease}
 .pr-card__media .pr-card__hover{opacity:0}
 .pr-card:hover .pr-card__hover{opacity:1}
-.pr-card:hover .pr-card__media img{transform:scale(1.03)}
+.pr-card:hover .pr-card__media > img{transform:scale(1.05)}
 .pr-card__link{text-decoration:none;display:block}
 .pr-card__link::after{content:"";position:absolute;inset:0;z-index:1}
-.pr-card__body{padding:12px 2px 0}
-.pr-card__name{font-size:14px;font-weight:600;margin:0 0 5px;line-height:1.35}
-.pr-card__price{font-size:14px;margin:0}
+.pr-card__body{padding:16px 2px 0;flex:1;display:flex;flex-direction:column}
+.pr-card__name{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin:4px 0 5px;line-height:1.35}
+.pr-card__price{font-size:13px;color:#444;margin:0}
 .pr-card__options{font-size:12px;color:var(--pr-muted);margin-top:4px}
 .pr-card__badge{position:absolute;top:10px;left:10px;z-index:2;background:#fff;color:var(--pr-black);font:700 10px var(--pr-font);
     letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;border-radius:4px}
@@ -211,6 +217,16 @@ a{color:inherit}
 .pr-quick .pr-btn{width:100%;padding:12px;background:rgba(255,255,255,.95);color:var(--pr-black);border-color:#fff}
 .pr-quick .pr-btn:hover{background:var(--pr-black);color:#fff}
 .pr-grid-empty{grid-column:1/-1;text-align:center;padding:60px 0;color:var(--pr-muted)}
+.pr-swatches{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;
+    padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);
+    opacity:0;transform:translateY(6px);transition:opacity .2s ease,transform .2s ease}
+.pr-card:hover .pr-swatches,.pr-swatches:focus-within{opacity:1;transform:none}
+.pr-swatch{width:30px;height:30px;border-radius:8px;overflow:hidden;border:1px solid rgba(0,0,0,.15);display:inline-flex;background:#fff;
+    transition:transform .15s ease,border-color .15s ease}
+.pr-swatch img{width:100%;height:100%;object-fit:cover}
+.pr-swatch:hover{transform:translateY(-1px);border-color:#111}
+.pr-swatch.is-current{border:2px solid #111}
+@media (hover:none){.pr-swatches{opacity:1;transform:none}}
 @media (hover:none){.pr-quick{opacity:1;transform:none;position:static;margin-top:10px}.pr-quick .pr-btn{border-color:var(--pr-line)}}
 @media (max-width:1024px){.pr-grid{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){.pr-grid{grid-template-columns:repeat(2,1fr);gap:26px 14px;padding:0 16px}.pr-toolbar{padding:0 16px}.pr-container{padding:0 18px}}
@@ -254,6 +270,16 @@ a{color:inherit}
 .pr-choice input:hover+span{border-color:#999}
 .pr-choice input:checked+span{border-color:var(--pr-black);background:var(--pr-black);color:#fff}
 .pr-choice input:focus-visible+span{outline:2px solid var(--pr-black);outline-offset:2px}
+.pr-variant-tiles{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.pr-variant-tile{position:relative;width:86px;height:86px;border:1px solid #ddd;background:#fff;border-radius:10px;overflow:hidden;cursor:pointer;
+    transition:transform .15s ease,border-color .15s ease}
+.pr-variant-tile input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.pr-variant-tile img{width:100%;height:100%;object-fit:cover}
+.pr-variant-tile:hover{transform:translateY(-1px);border-color:#111}
+.pr-variant-tile:has(input:checked){border:2px solid #111}
+.pr-variant-tile:has(input:focus-visible){outline:2px solid #111;outline-offset:2px}
+.pr-variant-note{font-size:12px;color:#777;margin:0}
+@media (max-width:760px){.pr-variant-tile{width:78px;height:78px}}
 .pr-option.has-error .pr-choice span{border-color:var(--pr-red)}
 .pr-field-error{color:var(--pr-red);font-size:13px;margin-top:8px}
 .pr-buy{display:flex;gap:10px;align-items:stretch;margin-bottom:12px}
@@ -286,5 +312,49 @@ a{color:inherit}
 .pr-prose h2{font-size:16px;letter-spacing:.12em;text-transform:uppercase;margin:36px 0 10px}
 .pr-prose p{line-height:1.7;color:#333}
 .pr-prose section{scroll-margin-top:calc(var(--pr-header-h) + 20px)}
+
+/* =========================================================
+   Phones
+   ========================================================= */
+@media (max-width:760px){
+    /* 16px text in fields stops iPhone from zooming in when you tap them */
+    .pr-input,.pr-field select,.pr-select,.pr-search input,input,select,textarea{font-size:16px}
+
+    /* filter chips: one row you can swipe sideways instead of 3–4 rows */
+    .pr-toolbar{flex-direction:column;align-items:stretch;gap:12px}
+    .pr-chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+        min-width:0;width:100%;padding:2px 0 6px}
+    .pr-chip{flex:0 0 auto}
+    .pr-chips::-webkit-scrollbar{display:none}
+    .pr-toolbar form .pr-select{width:100%}
+
+    .pr-page-head{padding:34px 18px 22px}
+    .pr-page-title{font-size:22px;letter-spacing:.14em}
+    .pr-page-sub{font-size:14px}
+
+    /* product cards */
+    .pr-card__name{font-size:12px;letter-spacing:.06em}
+    .pr-card__price{font-size:12px}
+    .pr-wish{width:34px;height:34px;top:6px;right:6px}
+    .pr-card:hover{transform:none}                 /* no lift on touch */
+    .pr-swatches{left:6px;right:6px;bottom:6px;gap:4px;padding:5px;border-radius:9px;flex-wrap:nowrap;overflow:hidden}
+    .pr-swatch{width:22px;height:22px;border-radius:6px;flex:0 0 auto}
+
+    /* collection tiles: title + count only, no long text */
+    .pr-tile__label{padding:40px 12px 12px}
+    .pr-tile__label strong{font-size:13px;letter-spacing:.1em}
+    .pr-tile__label span{font-size:12px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+
+    /* product page */
+    .pr-info h1{font-size:22px}
+    .pr-buy{position:sticky;bottom:0;z-index:5;background:#fff;padding:10px 0;margin:0 0 12px;box-shadow:0 -8px 12px -10px rgba(0,0,0,.15)}
+    .pr-related{margin-top:44px}
+
+    /* bag drawer full width with bigger tap targets */
+    .pr-qty button{width:36px;height:36px}
+    .pr-line__remove{padding:8px 4px}
+
+    .pr-footer{margin-top:50px}
+}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

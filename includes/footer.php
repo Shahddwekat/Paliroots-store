@@ -1,6 +1,7 @@
 <?php
 /** Shared footer + the one-and-only cart drawer + site script. */
 require_once __DIR__ . '/bootstrap.php';
+require_once __DIR__ . '/catalog.php';
 $closeDocument = empty($standalone) || !empty($standaloneCloses);
 ?>
 <?php if (empty($hideFooter)): ?>
@@ -79,7 +80,8 @@ $closeDocument = empty($standalone) || !empty($standaloneCloses);
 <script>
     window.PR_CONFIG = {
         freeShipping: <?= (int)FREE_SHIPPING_THRESHOLD ?>,
-        currency: <?= json_encode(CURRENCY, JSON_UNESCAPED_UNICODE) ?>
+        currency: <?= json_encode(CURRENCY, JSON_UNESCAPED_UNICODE) ?>,
+        catalog: <?= json_encode(catalog_for_js(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>
     };
 </script>
 <script src="cart.js"></script>

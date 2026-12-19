@@ -29,7 +29,15 @@ require_once __DIR__ . '/catalog.php';
                 <button type="button" class="pr-wish" data-wish="<?= e(json_encode($wish, JSON_UNESCAPED_UNICODE)) ?>" aria-pressed="false" aria-label="Save to wishlist: <?= e($c['name']) ?>">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
                 </button>
-                <?php if ($c['quickAdd']): ?>
+                <?php if (!empty($c['swatches'])): ?>
+                    <div class="pr-swatches" aria-label="Colours">
+                        <?php foreach ($c['swatches'] as $sw): ?>
+                            <a class="pr-swatch<?= $sw['label'] === $c['variant'] ? ' is-current' : '' ?>" href="<?= e($sw['url']) ?>" title="<?= e($sw['label']) ?>" aria-label="<?= e($sw['label']) ?>">
+                                <img src="<?= e(asset_url($sw['image'])) ?>" alt="" loading="lazy">
+                            </a>
+                        <?php endforeach; ?>
+                    </div>
+                <?php elseif ($c['quickAdd']): ?>
                     <div class="pr-quick">
                         <button type="button" class="pr-btn pr-btn--sm" data-quick-add="<?= e(json_encode($quick, JSON_UNESCAPED_UNICODE)) ?>">Quick add</button>
                     </div>

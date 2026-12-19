@@ -3,7 +3,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
 
 $pageTitle = 'Wishlist';
 $extraHead = '<style>
-.wl-actions{display:flex;gap:8px;margin-top:10px;position:relative;z-index:2}
+.wl-actions{display:flex;gap:8px;margin-top:auto;padding-top:10px;position:relative;z-index:2}  /* buttons line up even when a name wraps */
 .wl-actions .pr-btn{flex:1;padding:11px 10px}
 </style>';
 include __DIR__ . '/includes/header.php';

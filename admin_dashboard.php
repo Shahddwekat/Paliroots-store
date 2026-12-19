@@ -61,8 +61,7 @@ function adminAsset($path) {
 
     $allowed = [
             'uploads/products/',
-            'pic/',
-            'webprojectphotos/'
+            'images/'
     ];
 
     $ok = false;
@@ -78,8 +77,7 @@ function adminAsset($path) {
 function findMissingProductImage($product) {
     $dirs = [
             __DIR__ . '/uploads/products/',
-            __DIR__ . '/pic/',
-            __DIR__ . '/webprojectphotos/',
+            __DIR__ . '/images/',
     ];
 
     $keys = [];
